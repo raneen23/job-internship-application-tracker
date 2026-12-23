@@ -209,6 +209,90 @@ def applications():
         applications=applications
     )
 
+@app.route('/edit-application/<int:id>', methods=['GET', 'POST'])
+def edit_application(id):
+
+    # Check whether the user is logged in
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    db = get_db_connection()
+    cursor = db.cursor()
+
+    # Find the application belonging to the logged-in user
+    cursor.execute(
+        "SELECT * FROM applications WHERE id = %s AND user_id = %s",
+        (id, session['user_id'])
+    )
+
+    application = cursor.fetchone()
+
+    if not application:
+        cursor.close()
+        db.close()
+        flash("Application not found.")
+        return redirect('/applications')
+
+    if request.method == 'POST':
+
+        company_name = request.form['company_name']
+        job_title = request.form['job_title']
+        application_type = request.form['application_type']
+        location = request.form['location']
+        application_date = request.form['application_date'] or None
+        status = request.form['status']
+        job_link = request.form['job_link']
+        notes = request.form['notes']
+
+        try:
+            cursor.execute("""
+                UPDATE applications
+                SET company_name = %s,
+                    job_title = %s,
+                    application_type = %s,
+                    location = %s,
+                    application_date = %s,
+                    status = %s,
+                    job_link = %s,
+                    notes = %s
+                WHERE id = %s AND user_id = %s
+            """, (
+                company_name,
+                job_title,
+                application_type,
+                location,
+                application_date,
+                status,
+                job_link,
+                notes,
+                id,
+                session['user_id']
+            ))
+
+            db.commit()
+
+            flash("Application updated successfully!")
+            return redirect('/applications')
+
+        except Exception as e:
+            db.rollback()
+            print("Update error:", e)
+            flash("Unable to update application.")
+
+        finally:
+            cursor.close()
+            db.close()
+
+        return redirect('/applications')
+
+    cursor.close()
+    db.close()
+
+    return render_template(
+        'edit_application.html',
+        application=application
+    )
+
 
 if __name__ == '__main__':
     app.run(debug=True)

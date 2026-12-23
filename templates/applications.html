@@ -43,7 +43,9 @@
                 <td>{{ application[7] }}</td>
 
                 <td>
-                    <button>Edit</button>
+                   <a href="{{ url_for('edit_application', id=application[0]) }}">
+                    <button type="button">Edit</button>
+                   </a>
                     <button>Delete</button>
                 </td>
             </tr>

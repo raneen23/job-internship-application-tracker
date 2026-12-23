@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Application - Job Tracker</title>
+</head>
+
+<body>
+
+    <h1>Job & Internship Application Tracker</h1>
+
+    <h2>Add New Application</h2>
+
+    <form method="POST">
+
+        <label>Company Name</label><br>
+        <input type="text" name="company_name" required>
+        <br><br>
+
+        <label>Job Title</label><br>
+        <input type="text" name="job_title" required>
+        <br><br>
+
+        <label>Application Type</label><br>
+        <select name="application_type" required>
+            <option value="Job">Job</option>
+            <option value="Internship">Internship</option>
+        </select>
+        <br><br>
+
+        <label>Location</label><br>
+        <input type="text" name="location">
+        <br><br>
+
+        <label>Application Date</label><br>
+        <input type="date" name="application_date">
+        <br><br>
+
+        <label>Status</label><br>
+        <select name="status">
+            <option value="Applied">Applied</option>
+            <option value="Assessment">Assessment</option>
+            <option value="Interview">Interview</option>
+            <option value="Selected">Selected</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+        <br><br>
+
+        <label>Application Link</label><br>
+        <input type="url" name="job_link">
+        <br><br>
+
+        <label>Notes</label><br>
+        <textarea name="notes" rows="4" cols="40"></textarea>
+        <br><br>
+
+        <button type="submit">Save Application</button>
+
+    </form>
+
+    <br>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

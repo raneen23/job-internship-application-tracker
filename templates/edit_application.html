@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Application - Job Tracker</title>
+</head>
+
+<body>
+
+    <h1>Job & Internship Application Tracker</h1>
+
+    <h2>Edit Application</h2>
+
+    <form method="POST">
+
+        <label>Company Name</label><br>
+        <input type="text" name="company_name"
+               value="{{ application[2] }}" required>
+        <br><br>
+
+        <label>Job Title</label><br>
+        <input type="text" name="job_title"
+               value="{{ application[3] }}" required>
+        <br><br>
+
+        <label>Application Type</label><br>
+        <select name="application_type">
+            <option value="Job"
+                {% if application[4] == 'Job' %}selected{% endif %}>
+                Job
+            </option>
+
+            <option value="Internship"
+                {% if application[4] == 'Internship' %}selected{% endif %}>
+                Internship
+            </option>
+        </select>
+        <br><br>
+
+        <label>Location</label><br>
+        <input type="text" name="location"
+               value="{{ application[5] or '' }}">
+        <br><br>
+
+        <label>Application Date</label><br>
+        <input type="date" name="application_date"
+               value="{{ application[6] or '' }}">
+        <br><br>
+
+        <label>Status</label><br>
+        <select name="status">
+
+            {% for status in ['Applied', 'Assessment', 'Interview', 'Selected', 'Rejected'] %}
+
+            <option value="{{ status }}"
+                {% if application[7] == status %}selected{% endif %}>
+                {{ status }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+        <br><br>
+
+        <label>Application Link</label><br>
+        <input type="url" name="job_link"
+               value="{{ application[8] or '' }}">
+        <br><br>
+
+        <label>Notes</label><br>
+        <textarea name="notes" rows="4" cols="40">{{ application[9] or '' }}</textarea>
+        <br><br>
+
+        <button type="submit">Update Application</button>
+
+    </form>
+
+    <br>
+
+    <a href="/applications">Back to Applications</a>
+
+</body>
+</html>
