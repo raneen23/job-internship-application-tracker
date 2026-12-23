@@ -187,17 +187,43 @@ def add_application():
 @app.route('/applications')
 def applications():
 
-    # Check whether the user is logged in
     if 'user_id' not in session:
         return redirect('/login')
 
     db = get_db_connection()
     cursor = db.cursor()
 
-    cursor.execute(
-        "SELECT * FROM applications WHERE user_id = %s ORDER BY id DESC",
-        (session['user_id'],)
-    )
+    # Get search and filter values from the URL
+    search = request.args.get('search', '')
+    selected_type = request.args.get('type', '')
+    selected_status = request.args.get('status', '')
+
+    # Base SQL query
+    query = "SELECT * FROM applications WHERE user_id = %s"
+
+    # Parameters
+    params = [session['user_id']]
+
+    # Search by company name or job title
+    if search:
+        query += " AND (company_name LIKE %s OR job_title LIKE %s)"
+        params.extend(['%' + search + '%', '%' + search + '%'])
+
+    # Filter by application type
+    if selected_type:
+       query += " AND application_type = %s"
+       params.append(selected_type)
+
+    # Filter by application status
+    if selected_status:
+        query += " AND status = %s"
+        params.append(selected_status)
+
+    # Show newest applications first
+    query += " ORDER BY id DESC"
+
+    # Execute query
+    cursor.execute(query, tuple(params))
 
     applications = cursor.fetchall()
 
@@ -206,7 +232,10 @@ def applications():
 
     return render_template(
         'applications.html',
-        applications=applications
+        applications=applications,
+        search=search,
+        selected_type=selected_type,
+        selected_status=selected_status
     )
 
 @app.route('/edit-application/<int:id>', methods=['GET', 'POST'])
