@@ -92,7 +92,33 @@ def dashboard():
     if 'user_id' not in session:
         return redirect('/login')
 
-    return render_template('dashboard.html')
+    db = get_db_connection()
+    cursor = db.cursor()
+
+    cursor.execute("""
+        SELECT
+            COUNT(*) AS total,
+            SUM(application_type = 'Job') AS jobs,
+            SUM(application_type = 'Internship') AS internships,
+            SUM(status = 'Interview') AS interviews,
+            SUM(status = 'Selected') AS selected
+        FROM applications
+        WHERE user_id = %s
+    """, (session['user_id'],))
+
+    stats = cursor.fetchone()
+
+    cursor.close()
+    db.close()
+
+    return render_template(
+        'dashboard.html',
+        total=stats[0] or 0,
+        jobs=stats[1] or 0,
+        internships=stats[2] or 0,
+        interviews=stats[3] or 0,
+        selected=stats[4] or 0
+    )
 
 
 @app.route('/logout')
@@ -101,6 +127,87 @@ def logout():
     session.clear()
 
     return redirect('/login')
+
+@app.route('/add-application', methods=['GET', 'POST'])
+def add_application():
+
+    # Check login
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    if request.method == 'POST':
+
+        company_name = request.form['company_name']
+        job_title = request.form['job_title']
+        application_type = request.form['application_type']
+        location = request.form['location']
+        application_date = request.form['application_date'] or None
+        status = request.form['status']
+        job_link = request.form['job_link']
+        notes = request.form['notes']
+
+        db = get_db_connection()
+        cursor = db.cursor()
+
+        try:
+            cursor.execute("""
+                INSERT INTO applications
+                (user_id, company_name, job_title, application_type,
+                 location, application_date, status, job_link, notes)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """, (
+                session['user_id'],
+                company_name,
+                job_title,
+                application_type,
+                location,
+                application_date,
+                status,
+                job_link,
+                notes
+            ))
+
+            db.commit()
+
+            flash("Application added successfully!")
+
+            return redirect('/dashboard')
+
+        except Exception as e:
+            db.rollback()
+            flash("Unable to save application. Please try again.")
+            print("Database error:", e)
+
+        finally:
+            cursor.close()
+            db.close()
+
+    return render_template('add_application.html')
+
+@app.route('/applications')
+def applications():
+
+    # Check whether the user is logged in
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    db = get_db_connection()
+    cursor = db.cursor()
+
+    cursor.execute(
+        "SELECT * FROM applications WHERE user_id = %s ORDER BY id DESC",
+        (session['user_id'],)
+    )
+
+    applications = cursor.fetchall()
+
+    cursor.close()
+    db.close()
+
+    return render_template(
+        'applications.html',
+        applications=applications
+    )
 
 
 if __name__ == '__main__':
