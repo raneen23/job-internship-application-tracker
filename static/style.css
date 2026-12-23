@@ -522,3 +522,81 @@ body {
         padding: 20px;
     }
 }
+
+
+/* LOGIN AND REGISTER PAGES */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: #1f2937;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid #374151;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 30px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #9ca3af;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.auth-card h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.auth-btn {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #93a9ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+}

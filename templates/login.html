@@ -1,28 +1,57 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login - Job Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
 </head>
+
 <body>
 
-    <h1>Job & Internship Tracker</h1>
-    <h2>Login to Your Account</h2>
+    <div class="auth-container">
 
-    <form method="POST">
+        <div class="auth-card">
 
-        <label>Email Address</label><br>
-        <input type="email" name="email" required>
-        <br><br>
+            <h1>Job Tracker</h1>
 
-        <label>Password</label><br>
-        <input type="password" name="password" required>
-        <br><br>
+            <p class="auth-subtitle">
+                Welcome back! Login to manage your applications.
+            </p>
 
-        <button type="submit">Login</button>
+            <h2>Login to Your Account</h2>
 
-    </form>
+            <form method="POST" class="auth-form">
 
-    <p>Don't have an account? <a href="/register">Register</a></p>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="primary-btn auth-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+                Don't have an account?
+                <a href="/register">Create an account</a>
+            </p>
+
+        </div>
+
+    </div>
 
 </body>
 </html>
