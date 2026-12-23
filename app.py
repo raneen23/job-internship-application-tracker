@@ -293,6 +293,40 @@ def edit_application(id):
         application=application
     )
 
+@app.route('/delete-application/<int:id>', methods=['POST'])
+def delete_application(id):
+
+    # Check whether the user is logged in
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    db = get_db_connection()
+    cursor = db.cursor()
+
+    try:
+        cursor.execute(
+            "DELETE FROM applications WHERE id = %s AND user_id = %s",
+            (id, session['user_id'])
+        )
+
+        db.commit()
+
+        if cursor.rowcount > 0:
+            flash("Application deleted successfully!")
+        else:
+            flash("Application not found.")
+
+    except Exception as e:
+        db.rollback()
+        print("Delete error:", e)
+        flash("Unable to delete application.")
+
+    finally:
+        cursor.close()
+        db.close()
+
+    return redirect('/applications')
+
 
 if __name__ == '__main__':
     app.run(debug=True)
