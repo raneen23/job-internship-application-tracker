@@ -1,82 +1,120 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Edit Application - Job Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
 </head>
 
 <body>
 
-    <h1>Job & Internship Application Tracker</h1>
+    <div class="add-application-container">
 
-    <h2>Edit Application</h2>
+        <header class="add-application-header">
+            <div>
+                <h1>Edit Application</h1>
+                <p>Update the details of your job or internship application.</p>
+            </div>
 
-    <form method="POST">
+            <a href="/applications" class="secondary-btn">
+                View Applications
+            </a>
+        </header>
 
-        <label>Company Name</label><br>
-        <input type="text" name="company_name"
-               value="{{ application[2] }}" required>
-        <br><br>
 
-        <label>Job Title</label><br>
-        <input type="text" name="job_title"
-               value="{{ application[3] }}" required>
-        <br><br>
+        <section class="application-form-card">
 
-        <label>Application Type</label><br>
-        <select name="application_type">
-            <option value="Job"
-                {% if application[4] == 'Job' %}selected{% endif %}>
-                Job
-            </option>
+            <form method="POST" class="application-form">
 
-            <option value="Internship"
-                {% if application[4] == 'Internship' %}selected{% endif %}>
-                Internship
-            </option>
-        </select>
-        <br><br>
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" name="company_name"
+                           value="{{ application[2] }}" required>
+                </div>
 
-        <label>Location</label><br>
-        <input type="text" name="location"
-               value="{{ application[5] or '' }}">
-        <br><br>
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" name="job_title"
+                           value="{{ application[3] }}" required>
+                </div>
 
-        <label>Application Date</label><br>
-        <input type="date" name="application_date"
-               value="{{ application[6] or '' }}">
-        <br><br>
+                <div class="form-group">
+                    <label>Application Type</label>
+                    <select name="application_type">
+                        <option value="Job"
+                            {% if application[4] == 'Job' %}selected{% endif %}>
+                            Job
+                        </option>
 
-        <label>Status</label><br>
-        <select name="status">
+                        <option value="Internship"
+                            {% if application[4] == 'Internship' %}selected{% endif %}>
+                            Internship
+                        </option>
+                    </select>
+                </div>
 
-            {% for status in ['Applied', 'Assessment', 'Interview', 'Selected', 'Rejected'] %}
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="location"
+                           value="{{ application[5] or '' }}">
+                </div>
 
-            <option value="{{ status }}"
-                {% if application[7] == status %}selected{% endif %}>
-                {{ status }}
-            </option>
+                <div class="form-group">
+                    <label>Application Date</label>
+                    <input type="date" name="application_date"
+                           value="{{ application[6] or '' }}">
+                </div>
 
-            {% endfor %}
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status">
 
-        </select>
-        <br><br>
+                        {% for status in ['Applied', 'Assessment', 'Interview', 'Selected', 'Rejected'] %}
 
-        <label>Application Link</label><br>
-        <input type="url" name="job_link"
-               value="{{ application[8] or '' }}">
-        <br><br>
+                        <option value="{{ status }}"
+                            {% if application[7] == status %}selected{% endif %}>
+                            {{ status }}
+                        </option>
 
-        <label>Notes</label><br>
-        <textarea name="notes" rows="4" cols="40">{{ application[9] or '' }}</textarea>
-        <br><br>
+                        {% endfor %}
 
-        <button type="submit">Update Application</button>
+                    </select>
+                </div>
 
-    </form>
+                <div class="form-group full-width">
+                    <label>Application Link</label>
+                    <input type="url" name="job_link"
+                           value="{{ application[8] or '' }}">
+                </div>
 
-    <br>
+                <div class="form-group full-width">
+                    <label>Notes</label>
+                    <textarea name="notes" rows="4">{{ application[9] or '' }}</textarea>
+                </div>
 
-    <a href="/applications">Back to Applications</a>
+                <div class="form-actions full-width">
+                    <button type="submit" class="primary-btn">
+                        Update Application
+                    </button>
+
+                    <a href="/applications" class="cancel-btn">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="applications-footer">
+            <a href="/applications">← Back to Applications</a>
+        </footer>
+
+    </div>
 
 </body>
 </html>
