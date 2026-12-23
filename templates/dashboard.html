@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Job Tracker</title>
+</head>
+
+<body>
+
+    <h1>Job & Internship Application Tracker</h1>
+
+    <h2>Dashboard</h2>
+
+    <h3>Welcome, {{ session['user_name'] }}! 👋</h3>
+
+    <p>Keep track of your job and internship applications in one place.</p>
+
+    <hr>
+
+    <h3>Application Overview</h3>
+
+    <div>
+        <h4>Total Applications</h4>
+        <p>0</p>
+    </div>
+
+    <div>
+        <h4>Jobs Applied</h4>
+        <p>0</p>
+    </div>
+
+    <div>
+        <h4>Internships Applied</h4>
+        <p>0</p>
+    </div>
+
+    <div>
+        <h4>Interviews</h4>
+        <p>0</p>
+    </div>
+
+    <div>
+        <h4>Selected</h4>
+        <p>0</p>
+    </div>
+
+    <hr>
+
+    <h3>Quick Actions</h3>
+
+    <button>Add New Application</button>
+
+    <br><br>
+
+    <button>View All Applications</button>
+
+    <br><br>
+
+    <a href="/logout">Logout</a>
+
+</body>
+</html>
