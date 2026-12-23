@@ -1,65 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Add Application - Job Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
 </head>
 
 <body>
 
-    <h1>Job & Internship Application Tracker</h1>
+    <div class="add-application-container">
 
-    <h2>Add New Application</h2>
+        <header class="add-application-header">
+            <div>
+                <h1>Add New Application</h1>
+                <p>Keep track of a new job or internship opportunity.</p>
+            </div>
 
-    <form method="POST">
+            <a href="/applications" class="secondary-btn">
+                View Applications
+            </a>
+        </header>
 
-        <label>Company Name</label><br>
-        <input type="text" name="company_name" required>
-        <br><br>
 
-        <label>Job Title</label><br>
-        <input type="text" name="job_title" required>
-        <br><br>
+        <section class="application-form-card">
 
-        <label>Application Type</label><br>
-        <select name="application_type" required>
-            <option value="Job">Job</option>
-            <option value="Internship">Internship</option>
-        </select>
-        <br><br>
+            <form method="POST" class="application-form">
 
-        <label>Location</label><br>
-        <input type="text" name="location">
-        <br><br>
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" name="company_name" placeholder="Enter company name" required>
+                </div>
 
-        <label>Application Date</label><br>
-        <input type="date" name="application_date">
-        <br><br>
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" name="job_title" placeholder="Enter job title" required>
+                </div>
 
-        <label>Status</label><br>
-        <select name="status">
-            <option value="Applied">Applied</option>
-            <option value="Assessment">Assessment</option>
-            <option value="Interview">Interview</option>
-            <option value="Selected">Selected</option>
-            <option value="Rejected">Rejected</option>
-        </select>
-        <br><br>
+                <div class="form-group">
+                    <label>Application Type</label>
+                    <select name="application_type" required>
+                        <option value="Job">Job</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
 
-        <label>Application Link</label><br>
-        <input type="url" name="job_link">
-        <br><br>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="location" placeholder="Enter location">
+                </div>
 
-        <label>Notes</label><br>
-        <textarea name="notes" rows="4" cols="40"></textarea>
-        <br><br>
+                <div class="form-group">
+                    <label>Application Date</label>
+                    <input type="date" name="application_date">
+                </div>
 
-        <button type="submit">Save Application</button>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status">
+                        <option value="Applied">Applied</option>
+                        <option value="Assessment">Assessment</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
 
-    </form>
+                <div class="form-group full-width">
+                    <label>Application Link</label>
+                    <input type="url" name="job_link" placeholder="https://example.com">
+                </div>
 
-    <br>
+                <div class="form-group full-width">
+                    <label>Notes</label>
+                    <textarea name="notes" rows="4" placeholder="Add any additional information..."></textarea>
+                </div>
 
-    <a href="/dashboard">Back to Dashboard</a>
+                <div class="form-actions full-width">
+                    <button type="submit" class="primary-btn">
+                        Save Application
+                    </button>
+
+                    <a href="/dashboard" class="cancel-btn">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="applications-footer">
+            <a href="/dashboard">← Back to Dashboard</a>
+        </footer>
+
+    </div>
 
 </body>
 </html>
